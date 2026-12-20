@@ -1,0 +1,11 @@
+.ai-memory*
+.agents/
+.Codex/
+AGENTS.md
+CLAUDE.md
+node_modules/
+dist/
+target/
+src-tauri/gen/
+.env*
+*.log
