@@ -1,0 +1,38 @@
+name: Windows portable build
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm test
+      - name: Compile Windows x64
+        shell: pwsh
+        run: |
+          $env:RUSTFLAGS = "--remap-path-prefix=$HOME=/build --remap-path-prefix=$PWD=/project"
+          npm run tauri build -- --no-bundle
+      - name: Package executable and checksum
+        shell: pwsh
+        run: |
+          $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          $name = "Dual-Apps-Fix-$version-windows-x64.exe"
+          New-Item -ItemType Directory -Path portable
+          Copy-Item src-tauri/target/release/dual-apps-fix.exe "portable/$name"
+          $hash = (Get-FileHash "portable/$name" -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  $name" | Set-Content portable/SHA256SUMS.txt -Encoding ascii
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-x64
+          path: portable/
+          if-no-files-found: error

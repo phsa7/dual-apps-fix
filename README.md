@@ -4,7 +4,13 @@
 
 O Android oferece dois ícones do Chrome ao abrir links? Em alguns aparelhos Xiaomi, Redmi e POCO, o Chrome também está instalado no perfil de aplicativos duplicados (XSpace). Esta ferramenta local para Windows identifica essa situação e permite remover ou reinstalar o Chrome **apenas no XSpace**.
 
-A operação manual foi observada em um POCO X5 Pro 5G. O aplicativo é experimental. Não há garantia de compatibilidade com outras versões da MIUI ou do HyperOS. Projeto independente, sem vínculo com Xiaomi ou Google.
+Em um POCO X5 Pro 5G, testamos o diagnóstico, a restauração e a remoção pela interface de desenvolvimento. Depois da correção, os links testados abriram no Chrome principal. Outros aparelhos e versões da MIUI ou do HyperOS ainda precisam de validação. Projeto independente, sem vínculo com Xiaomi ou Google.
+
+## Baixar a versão 0.1.0 Beta
+
+Na [página da versão](https://github.com/phsa7/dual-apps-fix/releases/tag/v0.1.0), baixe `Dual-Apps-Fix-0.1.0-windows-x64.exe` e `SHA256SUMS.txt`. O executável portátil para Windows x64 requer WebView2 e ADB instalado separadamente. Não tem assinatura digital e o Windows pode exibir um aviso.
+
+Na pasta do download, rode `Get-FileHash .\Dual-Apps-Fix-0.1.0-windows-x64.exe -Algorithm SHA256` no PowerShell. Compare o resultado com o arquivo de verificação. Se forem diferentes, não execute o arquivo.
 
 ## Antes de começar
 
@@ -12,6 +18,8 @@ A operação manual foi observada em um POCO X5 Pro 5G. O aplicativo é experime
 - **Links em aplicativos duplicados podem parar de abrir.** Remover o navegador não força o encaminhamento ao perfil principal. Guarde os dados importantes da cópia antes de continuar. Reinstalar o pacote não garante recuperar dados ou preferências.
 - Instale o [Android SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools) oficial. Use o SDK padrão do Windows, ANDROID_HOME, ANDROID_SDK_ROOT ou adicione a pasta platform-tools ao PATH. Use apenas instalações confiáveis.
 - Conecte um único aparelho por USB e feche emuladores. Em Sobre o telefone, toque sete vezes na versão da MIUI ou do SO. Em Configurações adicionais → Opções do desenvolvedor, ative Depuração USB. Autorize somente seu computador.
+
+Abra o executável e clique em **Diagnosticar**. Se a cópia for identificada, revise o aviso antes de confirmar a correção. Para reinstalar a cópia, repita o diagnóstico e escolha **Restaurar no Dual Apps**. Desative a depuração USB ao terminar.
 
 ## Executar a partir do código
 

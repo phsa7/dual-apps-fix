@@ -2,9 +2,15 @@
 
 [Português](README.md) · Windows · MIT · Experimental
 
-A local desktop tool for a duplicate Chrome installation in Xiaomi Dual Apps. It can remove or reinstall Chrome in XSpace only. The manual procedure was observed on a POCO X5 Pro 5G. The app itself is experimental. Other Xiaomi, Redmi and POCO firmware may behave differently. Independent project, unaffiliated with Xiaomi or Google.
+A local desktop tool for a duplicate Chrome installation in Xiaomi Dual Apps. It can remove or reinstall Chrome in XSpace only. We tested diagnosis, restore and removal in the development app on one POCO X5 Pro 5G. The links tested afterward opened in the primary Chrome. Other Xiaomi, Redmi and POCO firmware may behave differently. Independent project, unaffiliated with Xiaomi or Google.
 
 **Links in cloned apps may stop opening.** Removing the browser does not force forwarding to the owner profile. Back up important clone data first. Reinstalling cannot guarantee recovery of data or defaults.
+
+## Download 0.1.0 Beta
+
+Download `Dual-Apps-Fix-0.1.0-windows-x64.exe` and `SHA256SUMS.txt` from the [release page](https://github.com/phsa7/dual-apps-fix/releases/tag/v0.1.0). The portable Windows x64 executable is unsigned and Windows may display a warning. It requires WebView2 and separate [Android SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools). Add the extracted platform-tools directory to PATH.
+
+Run `Get-FileHash .\Dual-Apps-Fix-0.1.0-windows-x64.exe -Algorithm SHA256` in PowerShell from the download directory. Stop if the hash differs from the checksum file. Open the executable and follow steps 3 and 4 below.
 
 ## Run from source
 
